@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="300" viewBox="0 0 200 300">
+  <defs>
+	<linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+	  <stop offset="0%" style="stop-color:#1f2937;stop-opacity:1" />
+	  <stop offset="100%" style="stop-color:#111827;stop-opacity:1" />
+	</linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="200" height="300" fill="url(#bgGradient)"/>
+
+  <!-- Decorative Border -->
+  <rect x="5" y="5" width="190" height="290" fill="none" stroke="#facc15" stroke-width="2" stroke-dasharray="5,5" opacity="0.6"/>
+
+  <!-- Film Reel Icon -->
+  <circle cx="100" cy="90" r="35" fill="none" stroke="#facc15" stroke-width="2"/>
+  <circle cx="100" cy="90" r="24" fill="none" stroke="#facc15" stroke-width="2"/>
+  <circle cx="100" cy="90" r="8" fill="#facc15"/>
+
+  <!-- Film Strip Pattern -->
+  <rect x="55" y="145" width="90" height="8" fill="#facc15" rx="1"/>
+  <rect x="55" y="158" width="90" height="8" fill="#facc15" rx="1" opacity="0.7"/>
+  <rect x="55" y="171" width="90" height="8" fill="#facc15" rx="1" opacity="0.4"/>
+
+  <!-- Text -->
+  <text x="100" y="225" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#9ca3af" text-anchor="middle">SIN IMAGEN</text>
+  <text x="100" y="250" font-family="Arial, sans-serif" font-size="10" fill="#6b7280" text-anchor="middle">MovieFlix</text>
+
+  <!-- Decorative elements -->
+  <line x1="20" y1="280" x2="180" y2="280" stroke="#facc15" stroke-width="1" opacity="0.3"/>
+</svg>

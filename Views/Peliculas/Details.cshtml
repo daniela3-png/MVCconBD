@@ -1,0 +1,66 @@
+@model MVCconBD.Models.Pelicula
+
+@{
+    ViewData["Title"] = "Detalles de la película";
+}
+
+<section class="details-panel">
+
+    <div class="details-poster">
+        <img src="~/imagenes/@(Model.Id).jpg"
+             onerror="this.src='/imagenes/sin-imagen.jpg';" />
+    </div>
+
+    <div class="details-info">
+        <p class="movie-kicker">Ficha de película</p>
+        <h1>@Model.Titulo</h1>
+
+        <div class="details-grid">
+            <div>
+                <span>Año</span>
+                <strong>@Model.Anio.ToString("yyyy")</strong>
+            </div>
+
+            <div>
+                <span>Género</span>
+                <strong>@Model.Genero</strong>
+            </div>
+
+            <div>
+                <span>Director</span>
+                <strong>@Model.Director</strong>
+            </div>
+
+            <div>
+                <span>Duración</span>
+                <strong>@Model.Duracion min</strong>
+            </div>
+
+            <div>
+                <span>Calificación</span>
+                <strong>⭐ @Model.Calificacion / 10</strong>
+            </div>
+
+            <div>
+                <span>Recaudación</span>
+                <strong>$@Model.Recaudacion.ToString("N0")</strong>
+            </div>
+        </div>
+
+        <div class="details-sinopsis">
+            <h4>Sinopsis</h4>
+            <p>@Model.Sinopsis</p>
+        </div>
+
+        <div class="details-actions">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn-edit">
+                Editar
+            </a>
+
+            <a asp-action="Index" class="btn-details">
+                Volver
+            </a>
+        </div>
+    </div>
+
+</section>

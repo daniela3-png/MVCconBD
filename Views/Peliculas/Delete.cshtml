@@ -1,0 +1,58 @@
+@model MVCconBD.Models.Pelicula
+
+@{
+    ViewData["Title"] = "Eliminar película";
+}
+
+<section class="delete-panel">
+
+    <div class="delete-poster">
+        <img src="~/imagenes/@(Model.Id).jpg"
+             onerror="this.src='/imagenes/sin-imagen.jpg';" />
+    </div>
+
+    <div class="delete-info">
+        <p class="movie-kicker">Confirmar eliminación</p>
+
+        <h1>@Model.Titulo</h1>
+
+        <div class="delete-warning">
+            Esta acción eliminará la película del sistema.
+        </div>
+
+        <div class="details-grid">
+            <div>
+                <span>Año</span>
+                <strong>@Model.Anio.ToString("yyyy")</strong>
+            </div>
+
+            <div>
+                <span>Género</span>
+                <strong>@Model.Genero</strong>
+            </div>
+
+            <div>
+                <span>Director</span>
+                <strong>@Model.Director</strong>
+            </div>
+
+            <div>
+                <span>Calificación</span>
+                <strong>⭐ @Model.Calificacion / 10</strong>
+            </div>
+        </div>
+
+        <form asp-action="Delete" class="details-actions">
+            <input type="hidden" asp-for="Id" />
+
+            <button type="submit" class="btn-danger-movie">
+                Eliminar definitivamente
+            </button>
+
+            <a asp-action="Index" class="btn-details">
+                Cancelar
+            </a>
+        </form>
+    </div>
+
+</section>

@@ -1,0 +1,95 @@
+@model IEnumerable<MVCconBD.Models.Pelicula>
+
+@{
+    ViewData["Title"] = "Películas";
+}
+
+<section class="movie-hero">
+    <div>
+        <p class="movie-kicker">CATÁLOGO DIGITAL</p>
+        <h1>MovieFlix</h1>
+        <p>Gestiona tus películas con imágenes, búsqueda, calificación y detalles completos.</p>
+    </div>
+
+    <a asp-action="Create" class="btn btn-movie-primary">
+        + Nueva película
+    </a>
+</section>
+
+<div class="movie-panel">
+
+    <form asp-action="Index" method="get" class="movie-search">
+        <input type="text"
+               name="buscar"
+               value="@ViewBag.Buscar"
+               placeholder="Buscar película por título..." />
+
+        <button type="submit">
+            🔍 Buscar
+        </button>
+    </form>
+
+    <div class="movie-list">
+
+        @foreach (var item in Model)
+        {
+            <div class="movie-row">
+
+                <div class="movie-row-poster">
+                    <img src="~/imagenes/@(item.Id).jpg"
+                         onerror="this.src='/imagenes/sin-imagen.jpg';" />
+                </div>
+
+                <div class="movie-row-info">
+                    <h3>@item.Titulo</h3>
+
+                    <div class="movie-row-meta">
+                        <span><strong>Año:</strong> @item.Anio.ToString("yyyy")</span>
+                        <span><strong>Género:</strong> @item.Genero</span>
+                        <span><strong>Duración:</strong> @item.Duracion min</span>
+                        <span><strong>Director:</strong> @item.Director</span>
+                    </div>
+                </div>
+
+                <div class="movie-row-rating">
+                    <span>⭐</span>
+                    <strong>@item.Calificacion</strong>
+                    <small>/ 10</small>
+                </div>
+
+                <div class="movie-row-actions">
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn-details">
+                        Detalles
+                    </a>
+
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn-edit">
+                        Editar
+                    </a>
+
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn-delete">
+                        Eliminar
+                    </a>
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+    <nav class="mt-4">
+        <ul class="pagination justify-content-center">
+            @for (int i = 1; i <= ViewBag.TotalPaginas; i++)
+            {
+                <li class="page-item @(i == ViewBag.PaginaActual ? "active" : "")">
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-pagina="@i"
+                       asp-route-buscar="@ViewBag.Buscar">
+                        @i
+                    </a>
+                </li>
+            }
+        </ul>
+    </nav>
+
+</div>
